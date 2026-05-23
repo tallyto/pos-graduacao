@@ -1,0 +1,35 @@
+graph TB
+    PC1["🖥️ PC1"]
+    PC2["🖥️ PC2"]
+    PC3["🖥️ PC3"]
+    Andressa["🖥️ Andressa"]
+    
+    Fernanda["🔧 Router FERNANDA<br/>200.201.46.192/27"]
+    Rafael["🔧 Router RAFAEL<br/>200.201.46.130/27"]
+    Leonardo["🔧 Router LEONARDO<br/>200.201.46.33/27"]
+    
+    CloudPT["☁️ Cloud-PT<br/>Frame Relay"]
+    
+    %% Conexões LAN
+    PC1 -->|Fa 0/0<br/>200.201.46.192/27| Fernanda
+    PC2 -->|Fa 0/1<br/>200.201.46.224/27| Fernanda
+    PC3 -->|Fa 0/0<br/>200.201.46.33/27| Leonardo
+    Andressa -->|Sub-rede 4<br/>200.201.46.97/27| Leonardo
+    
+    %% Conexões Serial
+    Fernanda -->|PPP - Se 0/1/0<br/>200.201.46.129/27<br/>2001:201:46:2000::1/53| Rafael
+    Rafael -->|PPP - Se 0/1/0<br/>200.201.46.130/27<br/>2001:201:46:2000::2/53| Fernanda
+    
+    Rafael -->|Frame Relay - Se 0/1/1<br/>200.201.46.66/27<br/>DLCI 100| CloudPT
+    Leonardo -->|Frame Relay - Se 0/1/0.1<br/>200.201.46.65/27<br/>DLCI 100| CloudPT
+    
+    Leonardo -->|Frame Relay - Se 0/1/0.2<br/>200.201.46.97/27<br/>DLCI 101| Andressa
+    
+    style Fernanda fill:#e1f5ff
+    style Rafael fill:#e1f5ff
+    style Leonardo fill:#e1f5ff
+    style PC1 fill:#fff9c4
+    style PC2 fill:#fff9c4
+    style PC3 fill:#fff9c4
+    style Andressa fill:#fff9c4
+    style CloudPT fill:#f3e5f5
